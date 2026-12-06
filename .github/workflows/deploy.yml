@@ -34,6 +34,11 @@ jobs:
             cp firebase-applet-config.example.json firebase-applet-config.json
           fi
 
+      - name: Install Android Build Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends aapt zipalign apksigner dalvik-exchange default-jdk-headless android-sdk-platform-23
+
       - name: Build Application & APK Package
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}

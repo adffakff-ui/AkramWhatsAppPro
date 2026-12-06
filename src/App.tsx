@@ -3885,7 +3885,7 @@ export default function App() {
                         <span>تحميل حزمة تثبيت Android (APK)</span>
                       </div>
                       <span className="text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg font-mono">
-                        v1.0.0
+                        v1.2.0 (أحدث إصدار رسمي)
                       </span>
                     </div>
                     <p className="text-[11px] text-gray-400 leading-relaxed">
@@ -4063,7 +4063,7 @@ export default function App() {
 
                   <div className="bg-gray-950 p-3 rounded-2xl border border-gray-800 space-y-2">
                     <div className="font-bold text-gray-300 pb-1 border-b border-gray-800">معلومات الإصدار وتوافق الأجهزة</div>
-                    <div className="flex justify-between py-1"><span className="text-gray-400">الإصدار الحالي:</span><span className="text-emerald-400 font-mono">v50.0 Akram Pro</span></div>
+                    <div className="flex justify-between py-1"><span className="text-gray-400">الإصدار الحالي:</span><span className="text-emerald-400 font-mono">v1.2.0 Akram Pro (رسمي)</span></div>
                     <div className="flex justify-between py-1"><span className="text-gray-400">حالة التشفير:</span><span className="text-emerald-400 font-mono">End-to-End Encrypted 🔒</span></div>
                     <div className="flex justify-between py-1"><span className="text-gray-400">وضع التطبيق:</span><span className="text-emerald-200">{isInstalled ? 'تطبيق مستقل مثبت (PWA)' : 'متصفح الويب (قابل للتثبيت)'}</span></div>
                     <div className="flex justify-between py-1"><span className="text-gray-400">القفل البيومتري:</span><span className="text-emerald-300">{privacySettings.biometricEnabled ? 'مفعل ببصمة الجهاز ✓' : 'غير مفعل'}</span></div>
