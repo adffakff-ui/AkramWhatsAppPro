@@ -72,6 +72,9 @@ export function handleFirestoreError(
 
 async function testConnection() {
   try {
+    if (!activeConfig.apiKey || activeConfig.apiKey.includes('YOUR_FIREBASE')) {
+      return;
+    }
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {

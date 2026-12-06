@@ -27,7 +27,19 @@ jobs:
       - name: Install Dependencies
         run: npm install --legacy-peer-deps
 
+      - name: Ensure Firebase Configuration File Exists
+        run: |
+          if [ ! -f firebase-applet-config.json ]; then
+            echo "Generating fallback firebase-applet-config.json for CI build..."
+            cp firebase-applet-config.example.json firebase-applet-config.json
+          fi
+
       - name: Build Application & APK Package
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_DATABASE_ID: ${{ secrets.VITE_FIREBASE_DATABASE_ID }}
         run: npm run build
 
       - name: Upload APK Package to GitHub Artifacts

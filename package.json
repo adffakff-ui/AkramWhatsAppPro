@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
+    "prebuild": "node -e \"const fs = require('fs'); if (!fs.existsSync('firebase-applet-config.json') && fs.existsSync('firebase-applet-config.example.json')) { fs.copyFileSync('firebase-applet-config.example.json', 'firebase-applet-config.json'); console.log('Created fallback firebase-applet-config.json from template'); }\"",
     "build": "vite build && python3 scripts/build-apk.py",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

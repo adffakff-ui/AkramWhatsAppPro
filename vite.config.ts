@@ -86,6 +86,18 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      // Automatically ensure firebase config exists before bundling
+      {
+        name: 'ensure-firebase-config',
+        buildStart() {
+          const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
+          const examplePath = path.resolve(process.cwd(), 'firebase-applet-config.example.json');
+          if (!fs.existsSync(configPath) && fs.existsSync(examplePath)) {
+            fs.copyFileSync(examplePath, configPath);
+            console.log('Vite auto-generated fallback firebase-applet-config.json from template.');
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -96,8 +108,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(process.cwd(), 'dist');
+          const srcAssets = path.resolve(process.cwd(), 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -107,7 +119,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(process.cwd(), '.'),
       },
     },
     server: {

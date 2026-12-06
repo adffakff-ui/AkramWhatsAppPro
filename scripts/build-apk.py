@@ -94,3 +94,10 @@ with zipfile.ZipFile(OUTPUT_APK, 'w', compression=zipfile.ZIP_DEFLATED) as apk:
 
 size = os.path.getsize(OUTPUT_APK)
 print(f"Successfully generated {OUTPUT_APK} ({size} bytes)")
+
+# If dist folder exists (production build), also copy to dist/downloads/
+if os.path.isdir('dist'):
+    os.makedirs('dist/downloads', exist_ok=True)
+    import shutil
+    shutil.copyfile(OUTPUT_APK, 'dist/downloads/AkramWhatsAppPro.apk')
+    print("Also copied APK to dist/downloads/AkramWhatsAppPro.apk for production serving")
