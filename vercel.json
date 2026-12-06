@@ -1,24 +1,19 @@
 {
-  "version": 2,
-  "name": "akram-whatsapp-pro",
-  "builds": [
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install --legacy-peer-deps",
+  "rewrites": [
     {
-      "src": "server.ts",
-      "use": "@vercel/node"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "server.ts"
+      "source": "/downloads/(.*)",
+      "destination": "/downloads/$1"
     },
     {
-      "src": "/downloads/(.*)",
-      "dest": "/public/downloads/$1"
+      "source": "/api/(.*)",
+      "destination": "/api"
     },
     {
-      "src": "/(.*)",
-      "dest": "server.ts"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

@@ -28,9 +28,17 @@ jobs:
       - name: Run TypeScript Linter & Verify
         run: npm run lint
 
+      - name: Informative Note on Vercel Secrets
+        if: env.VERCEL_TOKEN == ''
+        run: echo "VERCEL_TOKEN secret is optional if deploying directly from Vercel GitHub dashboard."
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
       - name: Deploy to Vercel (Production)
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        if: env.VERCEL_TOKEN != '' && github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: amondnet/vercel-action@v25
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
