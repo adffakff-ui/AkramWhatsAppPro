@@ -19,11 +19,22 @@ jobs:
           node-version: 20
           cache: 'npm'
 
+      - name: Set up Python for APK Packaging
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Install Dependencies
         run: npm install --legacy-peer-deps
 
       - name: Build Application & APK Package
         run: npm run build
+
+      - name: Upload APK Package to GitHub Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AkramWhatsAppPro-Android-APK
+          path: public/downloads/AkramWhatsAppPro.apk
 
       - name: Run TypeScript Linter & Verify
         run: npm run lint

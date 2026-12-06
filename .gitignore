@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+# Prevent GitHub Secret Scanning alerts for Firebase Web Config
+firebase-applet-config.json
