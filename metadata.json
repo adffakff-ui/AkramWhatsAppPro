@@ -1,0 +1,6 @@
+{
+  "name": "واتساب أكرم | Akram WhatsApp Pro",
+  "description": "تطبيق دردشة متكامل ومطور مع ميزات واتساب أكرم الحصرية، المكالمات الصوتية والمرئية، التشفير التام، والذكاء الاصطناعي",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
