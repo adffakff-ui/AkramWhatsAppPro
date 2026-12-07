@@ -40,20 +40,21 @@ def find_tool(name, extra_paths=None):
 def find_android_jar():
     candidates = [
         '/usr/lib/android-sdk/platforms/android-23/android.jar',
-        '/usr/lib/android-sdk/platforms/android-34/android.jar',
         '/usr/lib/android-sdk/platforms/android-33/android.jar',
-        os.path.expanduser('~/Android/Sdk/platforms/android-34/android.jar'),
-        os.path.expanduser('~/Android/Sdk/platforms/android-33/android.jar'),
+        '/usr/lib/android-sdk/platforms/android-34/android.jar',
     ]
+    for c in candidates:
+        if os.path.isfile(c):
+            return c
+    usr_lib_matches = glob.glob('/usr/lib/android-sdk/platforms/android-*/android.jar')
+    if usr_lib_matches:
+        return sorted(usr_lib_matches)[0]
     for env_var in ['ANDROID_HOME', 'ANDROID_SDK_ROOT']:
         val = os.environ.get(env_var)
         if val:
             matches = glob.glob(os.path.join(val, 'platforms', 'android-*', 'android.jar'))
             if matches:
                 return sorted(matches)[-1]
-    for c in candidates:
-        if os.path.isfile(c):
-            return c
     matches = glob.glob('/usr/**/android.jar', recursive=True)
     if matches:
         return matches[0]
